@@ -10,10 +10,13 @@ export const AdminAuditLogsPage = () => {
 
   const fetchLogs = async () => {
     setLoading(true);
+    
     try {
       const res = await api.get(`/admin/audit-logs?page=${page}&limit=25`);
+      
       if (res.data) {
         setLogs(res.data);
+        
         if (res.meta) setTotalPages(res.meta.totalPages);
       }
     } catch (e) {
