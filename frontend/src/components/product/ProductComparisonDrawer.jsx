@@ -10,7 +10,6 @@ export const ProductComparisonDrawer = () => {
   const { items, isOpen } = useSelector((state) => state.compare);
 
   if (items.length === 0) return null;
-
   if (!isOpen) {
     return (
       <button
