@@ -36,17 +36,20 @@ const bannerSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    
     isActive: {
       type: Boolean,
       default: true,
       index: true,
     },
+    
     startDate: {
       type: Date,
     },
     endDate: {
       type: Date,
     },
+    
   },
   {
     timestamps: true,
