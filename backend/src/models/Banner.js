@@ -11,6 +11,7 @@ const bannerSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    
     image: {
       type: String,
       required: [true, 'Banner image URL is required'],
@@ -19,10 +20,12 @@ const bannerSchema = new mongoose.Schema(
       type: String,
       default: '/shop',
     },
+    
     buttonText: {
       type: String,
       default: 'Shop Now',
     },
+    
     position: {
       type: String,
       enum: ['hero', 'promo_top', 'promo_middle', 'sidebar'],
