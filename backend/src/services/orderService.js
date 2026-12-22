@@ -9,9 +9,7 @@ const paymentService = require('./paymentService');
 const { keyId } = require('../config/razorpay');
 
 class OrderService {
-  /**
-   * Create an order from active user's cart
-   */
+  
   async createOrder({ userId, shippingAddress, paymentMethod, couponCode }) {
     const cart = await Cart.findOne({ user: userId }).populate('items.product');
     if (!cart || !cart.items || cart.items.length === 0) {
@@ -23,7 +21,6 @@ class OrderService {
       throw ApiError.badRequest('No active items to checkout in your cart.');
     }
 
-    // Validate inventory and prepare order items
     const orderItems = [];
     for (const item of activeItems) {
       const product = item.product;
