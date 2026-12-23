@@ -33,7 +33,6 @@ class OrderService {
           `Insufficient stock for "${product.title}". Requested: ${item.quantity}, Available: ${product.stockQuantity}`
         );
       }
-
       orderItems.push({
         product: product._id,
         seller: product.seller,
@@ -63,7 +62,6 @@ class OrderService {
       }
     }
 
-    // Server-computed pricing
     const pricing = calculateOrderPricing({ items: orderItems, coupon: validCoupon });
     const orderNumber = generateOrderNumber();
 
@@ -104,7 +102,6 @@ class OrderService {
         });
       }
 
-      // Update coupon usage
       if (validCoupon) {
         await Coupon.findByIdAndUpdate(validCoupon._id, { $inc: { usedCount: 1 } });
       }
