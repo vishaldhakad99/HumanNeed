@@ -7,18 +7,13 @@ const Order = require('../models/Order');
 const logger = require('../utils/logger');
 
 class PaymentService {
-  /**
-   * Create Razorpay Order on server side
-   * Amount must always be calculated by backend, NEVER trusted from client
-   */
+
   async createRazorpayOrder({ orderId, amountInRupees, currency = 'INR', receipt }) {
     if (!razorpayConfig.isRazorpayConfigured || !razorpayConfig.razorpay) {
       throw ApiError.badRequest(
         'Razorpay payment gateway is not yet configured. Please set valid RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in backend/.env to process online payments, or choose Cash on Delivery.'
       );
     }
-
-    // Razorpay requires amount in smallest currency unit (Paisa for INR)
     const amountInPaisa = Math.round(amountInRupees * 100);
 
     const options = {
