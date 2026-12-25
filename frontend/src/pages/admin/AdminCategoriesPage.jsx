@@ -12,6 +12,7 @@ export const AdminCategoriesPage = () => {
   const [categories, setCategories] = useState([]);
   
   const [loading, setLoading] = useState(true);
+  
 
   const [modalState, setModalState] = useState({ isOpen: false, editingCat: null });
   const [catForm, setCatForm] = useState({
@@ -27,8 +28,12 @@ export const AdminCategoriesPage = () => {
     try {
       const res = await api.get('/categories');
       if (res.data) setCategories(res.data);
+
+      
     } catch (e) {
       setCategories([]);
+
+      
     } finally {
       setLoading(false);
     }
@@ -47,8 +52,10 @@ export const AdminCategoriesPage = () => {
     setCatForm({
       name: cat.name,
       description: cat.description || '',
+      
       image: cat.image || '',
       displayOrder: cat.displayOrder || 0,
+      
       isFeatured: Boolean(cat.isFeatured),
     });
     setModalState({ isOpen: true, editingCat: cat });
