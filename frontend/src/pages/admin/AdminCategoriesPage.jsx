@@ -2,15 +2,17 @@ import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
 import { useDispatch } from 'react-redux';
 import { addToast } from '../../redux/slices/uiSlice';
+
 import { Modal } from '../../components/common/Modal';
 import { FolderPlus, Plus, Edit, Trash2, ShoppingBag } from 'lucide-react';
 
 export const AdminCategoriesPage = () => {
+  
   const dispatch = useDispatch();
   const [categories, setCategories] = useState([]);
+  
   const [loading, setLoading] = useState(true);
 
-  // Create/Edit modal state
   const [modalState, setModalState] = useState({ isOpen: false, editingCat: null });
   const [catForm, setCatForm] = useState({
     name: '',
@@ -79,7 +81,6 @@ export const AdminCategoriesPage = () => {
       dispatch(addToast({ message: err.message, type: 'error' }));
     }
   };
-
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -176,8 +177,12 @@ export const AdminCategoriesPage = () => {
             <label className="block text-xs font-bold text-brand-dark mb-1">Description</label>
             <textarea
               rows={2}
+
+              
               placeholder="Short description..."
               value={catForm.description}
+
+              
               onChange={(e) => setCatForm({ ...catForm, description: e.target.value })}
               className="input-field resize-none"
             />
