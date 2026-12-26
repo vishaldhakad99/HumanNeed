@@ -9,6 +9,8 @@ import { FolderPlus, Plus, Edit, Trash2, ShoppingBag } from 'lucide-react';
 export const AdminCategoriesPage = () => {
   
   const dispatch = useDispatch();
+
+  
   const [categories, setCategories] = useState([]);
   
   const [loading, setLoading] = useState(true);
@@ -16,17 +18,21 @@ export const AdminCategoriesPage = () => {
 
   const [modalState, setModalState] = useState({ isOpen: false, editingCat: null });
   const [catForm, setCatForm] = useState({
+    
     name: '',
     description: '',
     image: '',
     displayOrder: 0,
     isFeatured: false,
+    
   });
 
   const fetchCategories = async () => {
     setLoading(true);
     try {
       const res = await api.get('/categories');
+
+      
       if (res.data) setCategories(res.data);
 
       
@@ -46,6 +52,7 @@ export const AdminCategoriesPage = () => {
   const handleOpenCreate = () => {
     setCatForm({ name: '', description: '', image: '', displayOrder: 0, isFeatured: false });
     setModalState({ isOpen: true, editingCat: null });
+    
   };
 
   const handleOpenEdit = (cat) => {
