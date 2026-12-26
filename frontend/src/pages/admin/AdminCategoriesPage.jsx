@@ -139,7 +139,9 @@ export const AdminCategoriesPage = () => {
               </div>
 
               {cat.description && (
+              
                 <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                  
                   {cat.description}
                 </p>
               )}
@@ -147,9 +149,11 @@ export const AdminCategoriesPage = () => {
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
                 <span className="text-[10px] font-bold text-slate-400 uppercase">
                   Order: {cat.displayOrder}
+                  
                 </span>
                 <div className="flex items-center gap-1">
                   <button
+                    
                     onClick={() => handleOpenEdit(cat)}
                     className="p-1.5 text-slate-400 hover:text-brand-royal rounded-lg hover:bg-slate-50"
                   >
