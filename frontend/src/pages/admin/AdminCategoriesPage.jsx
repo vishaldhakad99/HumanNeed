@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+
 import { useDispatch } from 'react-redux';
+
 import { addToast } from '../../redux/slices/uiSlice';
 
 import { Modal } from '../../components/common/Modal';
+
 import { FolderPlus, Plus, Edit, Trash2, ShoppingBag } from 'lucide-react';
 
 export const AdminCategoriesPage = () => {
@@ -17,6 +20,7 @@ export const AdminCategoriesPage = () => {
   
 
   const [modalState, setModalState] = useState({ isOpen: false, editingCat: null });
+  
   const [catForm, setCatForm] = useState({
     
     name: '',
