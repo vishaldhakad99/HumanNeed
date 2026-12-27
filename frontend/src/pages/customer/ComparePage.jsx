@@ -66,16 +66,20 @@ export const ComparePage = () => {
       </div>
 
       <div className="bg-white rounded-3xl border border-slate-100 shadow-subtle overflow-x-auto p-6">
+        
         <table className="w-full text-xs text-left border-collapse min-w-[650px]">
+          
           <tbody>
             {/* Header: Images & Titles */}
             <tr className="border-b border-slate-100">
               <td className="p-3 w-40 font-bold text-slate-400 uppercase tracking-wider align-top">
                 Product
+                
               </td>
               {items.map((prod) => (
                 <td key={prod._id} className="p-3 align-top min-w-[200px]">
                   <div className="relative space-y-2">
+                    
                     <button
                       onClick={() => dispatch(removeFromCompare(prod._id))}
                       className="absolute top-0 right-0 p-1 text-slate-400 hover:text-brand-error"
@@ -85,6 +89,7 @@ export const ComparePage = () => {
                     </button>
                     <img
                       src={prod.images?.[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'}
+                      
                       alt={prod.title}
                       className="w-24 h-24 object-cover rounded-xl bg-slate-50 border border-slate-100"
                     />
@@ -104,6 +109,7 @@ export const ComparePage = () => {
               <td className="p-3 font-bold text-slate-500">Price</td>
               {items.map((prod) => (
                 <td key={prod._id} className="p-3">
+                  
                   <div className="flex items-baseline gap-2">
                     <span className="text-base font-extrabold text-brand-navy">
                       ₹{prod.discountPrice.toLocaleString('en-IN')}
