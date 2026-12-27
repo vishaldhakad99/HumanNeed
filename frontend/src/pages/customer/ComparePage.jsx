@@ -2,13 +2,16 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { removeFromCompare, clearCompare } from '../../redux/slices/compareSlice';
+
 import { addToCartAsync } from '../../redux/slices/cartSlice';
 import { addToast } from '../../redux/slices/uiSlice';
 import { EmptyState } from '../../components/common/EmptyState';
+
 import { Scale, X, ShoppingCart, Star, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const ComparePage = () => {
   const dispatch = useDispatch();
+  
   const { items } = useSelector((state) => state.compare);
 
   if (items.length < 2) {
@@ -16,9 +19,12 @@ export const ComparePage = () => {
       <div className="max-w-7xl mx-auto px-4 py-16">
         <EmptyState
           type="search"
+          
           title="Select At Least 2 Products to Compare"
+          
           description="Click the compare icon on product cards across our shop catalog to view specifications side-by-side."
           actionText="Browse Catalog"
+          
           actionLink="/shop"
         />
       </div>
@@ -27,6 +33,7 @@ export const ComparePage = () => {
 
   const handleAddToCart = async (product) => {
     const res = await dispatch(addToCartAsync({ productId: product._id, quantity: 1 }));
+    
     if (!res.error) {
       dispatch(addToast({ message: `"${product.title}" added to cart!`, type: 'success' }));
     }
